@@ -136,11 +136,11 @@ $CISRegistrySettings = @(
     # 18.9.4.2 - Remote host allows delegation of non-exportable credentials
     @{ Name = "18.9.4.2 Non-Exportable Credentials"; Key = "HKLM\Software\Policies\Microsoft\Windows\CredentialsDelegation"; ValueName = "AllowProtectedCreds"; Type = "DWord"; EnableVal = 1 },
     # 18.9.19.2 & 18.9.19.3 - Configure registry policy processing
-    @{ Name = "18.9.19.2 Registry Policy Background"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
-    @{ Name = "18.9.19.3 Registry Policy Unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
+    @{ Name = "18.9.19.2 Registry Policy Background"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
+    @{ Name = "18.9.19.3 Registry Policy Unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
     # 18.9.19.4 & 18.9.19.5 - Configure security policy processing
-    @{ Name = "18.9.19.4 Security Policy Background"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
-    @{ Name = "18.9.19.5 Security Policy Unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
+    @{ Name = "18.9.19.4 Security Policy Background"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
+    @{ Name = "18.9.19.5 Security Policy Unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
     # 18.9.25.2 - LAPS: Do not allow password expiration time longer than required by policy
     @{ Name = "18.9.25.2 LAPS Password Expiration"; Key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS"; ValueName = "ADPasswordExpirationProtectionEnabled"; Type = "DWord"; EnableVal = 1 },
     # 18.9.26.1 - Allow Custom SSPs and APs to be loaded into LSASS (Disabled)
@@ -197,7 +197,7 @@ Write-Warning "  [FAILED] $($Setting.Name): $_"
 }
 # 3. Deploy Advanced Audit Policy CSV (Section 17 Findings) into GPO SYSVOL
 $Domain = Get-ADDomain
-$SysvolAuditDir = "$($Domain.DNSRoot)\SYSVOL$($Domain.DNSRoot)\Policies{$($GPO.Id)}\Machine\Microsoft\Windows NT\Audit"
+$SysvolAuditDir = "\\$($Domain.DNSRoot)\SYSVOL\$($Domain.DNSRoot)\Policies\{$($GPO.Id)}\Machine\Microsoft\Windows NT\Audit"
 if (-not (Test-Path $SysvolAuditDir)) {
 New-Item -Path $SysvolAuditDir -ItemType Directory -Force | Out-Null
 }
@@ -262,7 +262,7 @@ Write-Warning "  [SKIPPED/ERROR] $($Setting.Name): $_"
 }
 # 2. Remove Advanced Audit Policy file from SYSVOL
 $Domain = Get-ADDomain
-$SysvolAuditFile = "$($Domain.DNSRoot)\SYSVOL$($Domain.DNSRoot)\Policies{$($GPO.Id)}\Machine\Microsoft\Windows NT\Audit\audit.csv"
+$SysvolAuditFile = "\\$($Domain.DNSRoot)\SYSVOL\$($Domain.DNSRoot)\Policies\{$($GPO.Id)}\Machine\Microsoft\Windows NT\Audit\audit.csv"
 if (Test-Path $SysvolAuditFile) {
 Remove-Item -Path $SysvolAuditFile -Force
 Write-Host "  [REVERTED] Removed Section 17 Advanced Audit Policies (audit.csv)" -ForegroundColor Yellow
