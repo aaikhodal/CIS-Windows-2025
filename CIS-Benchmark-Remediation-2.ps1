@@ -115,10 +115,10 @@ $CISRegistrySettings = @(
 # --- Section 18.9: System ---
 @{ Name = "18.9.4.1 Encryption Oracle Remediation"; Key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\CredSSP\Parameters"; ValueName = "AllowEncryptionOracle"; Type = "DWord"; EnableVal = 0 },
 @{ Name = "18.9.4.2 Non-exportable credentials delegation"; Key = "HKLM\Software\Policies\Microsoft\Windows\CredentialsDelegation"; ValueName = "AllowProtectedCreds"; Type = "DWord"; EnableVal = 1 },
-@{ Name = "18.9.19.2 Registry policy background processing"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
-@{ Name = "18.9.19.3 Registry policy process unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
-@{ Name = "18.9.19.4 Security policy background processing"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
-@{ Name = "18.9.19.5 Security policy process unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
+@{ Name = "18.9.19.2 Registry policy background processing"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
+@{ Name = "18.9.19.3 Registry policy process unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
+@{ Name = "18.9.19.4 Security policy background processing"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoBackgroundPolicy"; Type = "DWord"; EnableVal = 0 },
+@{ Name = "18.9.19.5 Security policy process unchanged"; Key = "HKLM\Software\Policies\Microsoft\Windows\Group Policy\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"; ValueName = "NoGPOListChanges"; Type = "DWord"; EnableVal = 0 },
 @{ Name = "18.9.25.2 LAPS password expiration protection"; Key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS"; ValueName = "ADPasswordExpirationProtectionEnabled"; Type = "DWord"; EnableVal = 1 },
 @{ Name = "18.9.26.1 Block custom SSPs/APs in LSASS"; Key = "HKLM\Software\Policies\Microsoft\Windows\System"; ValueName = "AllowCustomSSPsAPs"; Type = "DWord"; EnableVal = 0 },
 @{ Name = "18.9.39.3 Block SAM change password RPC"; Key = "HKLM\Software\Policies\Microsoft\Windows\System"; ValueName = "SamChangePasswordRpcMethods"; Type = "DWord"; EnableVal = 0 },
@@ -197,7 +197,7 @@ Write-Warning "  [FAILED] $($Setting.Name): $_"
 }
 }
 $Domain = Get-ADDomain
-$PolicyRoot = "$($Domain.DNSRoot)\SYSVOL$($Domain.DNSRoot)\Policies{$($GPO.Id)}\Machine"
+$PolicyRoot = "\\$($Domain.DNSRoot)\SYSVOL\$($Domain.DNSRoot)\Policies\{$($GPO.Id)}\Machine"
 # 3. Deploy Section 17 Advanced Audit Policy (audit.csv)
 $SysvolAuditDir = "$PolicyRoot\Microsoft\Windows NT\Audit"
 if (-not (Test-Path $SysvolAuditDir)) {
@@ -294,7 +294,7 @@ Write-Warning "  [SKIPPED/ERROR] $($Setting.Name): $_"
 }
 }
 $Domain = Get-ADDomain
-$PolicyRoot = "$($Domain.DNSRoot)\SYSVOL$($Domain.DNSRoot)\Policies{$($GPO.Id)}\Machine"
+$PolicyRoot = "\\$($Domain.DNSRoot)\SYSVOL\$($Domain.DNSRoot)\Policies\{$($GPO.Id)}\Machine"
 # 2. Remove Advanced Audit Policy file
 $SysvolAuditFile = "$PolicyRoot\Microsoft\Windows NT\Audit\audit.csv"
 if (Test-Path $SysvolAuditFile) {
