@@ -308,7 +308,7 @@ DisableValue = $null
 # 18.9.19.2 & 18.9.19.3 - Group Policy Registry Processing
 @{
 Name = "18.9.19.2 - Configure registry policy processing: Do not apply during periodic background processing (FALSE)"
-Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"
+Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"
 ValueName = "NoBackgroundPolicy"
 Type = "DWord"
 EnableValue = 0
@@ -316,7 +316,7 @@ DisableValue = $null
 },
 @{
 Name = "18.9.19.3 - Configure registry policy processing: Process even if GPOs have not changed (TRUE)"
-Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"
+Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"
 ValueName = "NoGPOListChanges"
 Type = "DWord"
 EnableValue = 0
@@ -325,7 +325,7 @@ DisableValue = $null
 # 18.9.19.4 & 18.9.19.5 - Group Policy Security Processing
 @{
 Name = "18.9.19.4 - Configure security policy processing: Do not apply during periodic background processing (FALSE)"
-Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"
+Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"
 ValueName = "NoBackgroundPolicy"
 Type = "DWord"
 EnableValue = 0
@@ -333,7 +333,7 @@ DisableValue = $null
 },
 @{
 Name = "18.9.19.5 - Configure security policy processing: Process even if GPOs have not changed (TRUE)"
-Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"
+Key = "HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{827D319E-6EAC-11D2-A4EA-00C04F79F83A}"
 ValueName = "NoGPOListChanges"
 Type = "DWord"
 EnableValue = 0
@@ -574,8 +574,8 @@ Set-Content -Path $AuditCsvPath -Value $AuditContent -Encoding ASCII
 # Copy templates directly into SYSVOL for the target GPO
 $Domain = (Get-ADDomain).DNSRoot
 $GPOGuid = $GPO.Id.ToString("B").ToUpper()
-$SysvolSecEdit = "$Domain\SYSVOL$Domain\Policies$GPOGuid\Machine\Microsoft\Windows NT\SecEdit"
-$SysvolAudit = "$Domain\SYSVOL$Domain\Policies$GPOGuid\Machine\Microsoft\Windows NT\Audit"
+$SysvolSecEdit = "\\$Domain\SYSVOL\$Domain\Policies\$GPOGuid\Machine\Microsoft\Windows NT\SecEdit"
+$SysvolAudit = "\\$Domain\SYSVOL\$Domain\Policies\$GPOGuid\Machine\Microsoft\Windows NT\Audit"
 New-Item -ItemType Directory -Path $SysvolSecEdit -Force | Out-Null
 New-Item -ItemType Directory -Path $SysvolAudit -Force | Out-Null
 Copy-Item -Path $InfPath -Destination (Join-Path $SysvolSecEdit "GptTmpl.inf") -Force
@@ -586,8 +586,8 @@ else {
 Write-Host "`n[ROLLBACK] Removing Security and Audit policy files from GPO SYSVOL..." -ForegroundColor Yellow
 $Domain = (Get-ADDomain).DNSRoot
 $GPOGuid = $GPO.Id.ToString("B").ToUpper()
-$SysvolInf = "$Domain\SYSVOL$Domain\Policies$GPOGuid\Machine\Microsoft\Windows NT\SecEdit\GptTmpl.inf"
-$SysvolCsv = "$Domain\SYSVOL$Domain\Policies$GPOGuid\Machine\Microsoft\Windows NT\Audit\audit.csv"
+$SysvolInf = "\\$Domain\SYSVOL\$Domain\Policies\$GPOGuid\Machine\Microsoft\Windows NT\SecEdit\GptTmpl.inf"
+$SysvolCsv = "\\$Domain\SYSVOL\$Domain\Policies\$GPOGuid\Machine\Microsoft\Windows NT\Audit\audit.csv"
 if (Test-Path $SysvolInf) { Remove-Item $SysvolInf -Force }
 if (Test-Path $SysvolCsv) { Remove-Item $SysvolCsv -Force }
 Write-Host "[ROLLBACK] Removed GptTmpl.inf and audit.csv from SYSVOL." -ForegroundColor Yellow
