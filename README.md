@@ -12,3 +12,9 @@ New install Administrative Templates location here
              CIS-Win2025-L1-18.9.3.1-to-End
              CIS-Win2025-L1-Remaining-Remediation
              Set-CISServer2025Remediation
+
+**#  Join Domain**
+Add-Computer -DomainName "test.Xyz.com" `
+             -OUPath "OU=Tier 1 Servers,DC=test,DC=Xyz,DC=com" `
+	         -Credential (Get-Credential) `
+             -Restart -Force
